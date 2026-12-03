@@ -22,10 +22,10 @@ below; download them and arrange the files exactly as follows:
 
 ```text
 dataset/
-  #4Gloucester/       im1.jpg  im2.jpg  im3.jpg
-  Tianhe/             im1.bmp  im2.bmp  im3.bmp
-  ShuguangVillage2/   im1.png  im2.png  im3.png
-  Italy/              im1.bmp  im2.bmp  im3.bmp
+  #4Gloucester/
+  Tianhe/
+  ShuguangVillage2/
+  Italy/
 ```
 
 `im1`/`im2` are the pre-/post-event images and `im3` is the change reference
