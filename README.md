@@ -109,35 +109,6 @@ python train.py
 global integer or comma-separated `DATASET=SEED` mapping. `run.py --smoke`
 sets these stage controls to one for the end-to-end check.
 
-## Defaults
-
-| Setting | Release default |
-| --- | --- |
-| Datasets | `#4Gloucester`, `Tianhe`, `ShuguangVillage2`, `Italy` |
-| SAG lambda | `0.9` for Gloucester, Shuguang, and Italy; `0.4` for Tianhe |
-| BCTN unchanged-pixel weight `m` | `0.1`, except `0.2` for Tianhe |
-| SAG epochs | 300 |
-| BCTN rounds × inner iterations | 50 × 100 |
-| Graph segmentation scale | `tau = 50`, approximately `K = H × W / 50` superpixels |
-| Feature channels | 20 |
-| BCTN fusion | Final map uses the pixelwise max of both subnetworks' raw probability maps over the last 10 rounds; `0.7 × fused + 0.3 × P0 > 0.5`, then remove 8-connected components smaller than `max(1, N // 2000)` |
-| `run.py` BCTN seed | 1 |
-
-The BCTN keeps the source configuration: cross reconstruction, co-teaching,
-asymmetric gradient truncation and independent branch noise are enabled; the
-contrastive term is weighted by 3 after the first 20 inner iterations in each
-round. The per-pixel unchanged-region weight is `m` as shown above. `train.py`
-also retains the original environment-based seed and dataset selection.
-
-There are two distinct fusions. During iterative training, `train.py` retains
-the per-round arithmetic mean of the two binary subnet maps as its training
-target and writes the corresponding `*_Eval.xls`. After training,
-`finalize.py` creates the manuscript's reported final map: the pixelwise max
-across both subnetworks' raw probability maps and the last `min(10, K)` rounds,
-combined with the SAG prior as `0.7 × fused + 0.3 × P0 > 0.5`, followed by
-8-connected component removal. One-click summaries and final metrics refer to
-this postprocessed final map, not the per-round training-target workbook.
-
 ## Outputs
 
 - `step1_ST/<dataset>/`: SAG's translated image (`Z_model_...jpg`), difference
