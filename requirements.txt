@@ -1,0 +1,10 @@
+torch
+numpy
+opencv-python
+scikit-image
+scikit-learn
+scipy
+matplotlib
+Pillow
+xlwt
+PyMaxflow
